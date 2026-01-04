@@ -39,8 +39,12 @@ export class AttendeeListComponent implements OnInit {
       next: () => {
         this.attendees = this.attendees.filter(a => a.id !== id);
       },
-      error: () => {
-        this.error = 'Failed to delete attendee';
+      error: (err) => {
+        if (err.status === 409) {
+          this.error = err.error?.error ?? 'Cannot delete due to registrations.';
+        } else {
+          this.error = 'Failed to delete';
+        }
       }
     });
   }

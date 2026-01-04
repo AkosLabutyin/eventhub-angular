@@ -117,8 +117,12 @@ export class EventDetailComponent implements OnInit {
       next: () => {
         this.router.navigate(['/']);
       },
-      error: () => {
-        this.error = 'Failed to delete event';
+      error: (err) => {
+        if (err.status === 409) {
+          this.error = err.error?.error ?? 'Cannot delete due to registrations.';
+        } else {
+          this.error = 'Failed to delete';
+        }
       }
     });
   }

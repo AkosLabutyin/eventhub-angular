@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Event } from '../model/event.model';
-import { Attendee } from '../model/attendee.model';
 
 @Injectable({ providedIn: 'root' })
 export class EventService {
