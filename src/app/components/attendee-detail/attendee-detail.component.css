@@ -1,0 +1,10 @@
+.page { max-width: 600px; margin: 24px auto; }
+.card { padding: 16px; border: 1px solid #ddd; border-radius: 6px; background: #fff; }
+
+label { display:block; margin-top: 12px; font-weight: 600; }
+input { width:100%; padding:8px; margin-top:6px; border:1px solid #ccc; border-radius:4px; }
+
+.actions { display:flex; gap:8px; margin-bottom:12px; }
+
+.primary { background:#1976d2; color:white; }
+.back { background:#e0e0e0; }

@@ -1,0 +1,94 @@
+<div class="page">
+
+  <div class="card" *ngIf="event">
+    <h2>Event details</h2>
+
+    <div class="actions">
+      <button class="back" (click)="goBack()">Back</button>
+
+      <button class="primary" *ngIf="!editMode" (click)="startEdit()">
+        Edit
+      </button>
+
+      <button class="primary" *ngIf="editMode" (click)="updateEvent()" [disabled]="updating">
+        {{ updating ? 'Updating...' : 'Update' }}
+      </button>
+
+      <button class="back" *ngIf="editMode" (click)="cancelEdit()" [disabled]="updating">
+        Cancel
+      </button>
+
+      <button class="delete" (click)="deleteEvent()" [disabled]="updating">
+        Delete
+      </button>
+    </div>
+      <div *ngIf="!editMode">
+        <p><strong>Name:</strong> {{ event.name }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p><strong>Start:</strong> {{ event.startTime }}</p>
+        <p><strong>End:</strong> {{ event.endTime }}</p>
+      </div>
+      <div *ngIf="editMode" style="margin-top:12px;">
+        <label>Name</label>
+        <input [(ngModel)]="editModel.name" name="name" />
+
+        <label>Location</label>
+        <input [(ngModel)]="editModel.location" name="location" />
+
+        <label>Start</label>
+        <input type="datetime-local" [(ngModel)]="editModel.startTime" name="startTime" />
+
+        <label>End</label>
+        <input type="datetime-local" [(ngModel)]="editModel.endTime" name="endTime" />
+      </div>
+
+
+  <h3>Attendees</h3>
+
+  <div style="display:flex; gap:8px; align-items:center; margin: 8px 0 12px;">
+    <select [(ngModel)]="selectedAttendeeId" name="selectedAttendeeId">
+      <option [ngValue]="null">-- Select attendee --</option>
+      <option *ngFor="let a of allAttendees" [ngValue]="a.id">
+        {{ a.fullName }} ({{ a.email }})
+      </option>
+    </select>
+
+    <button class="primary" (click)="addAttendee()" [disabled]="adding || !selectedAttendeeId">
+      {{ adding ? 'Adding...' : 'Add' }}
+    </button>
+  </div>
+
+  <div *ngIf="attendeesLoading">
+    Loading attendees...
+  </div>
+
+  <div *ngIf="!attendeesLoading && attendees.length === 0">
+    No attendees registered for this event.
+  </div>
+
+  <div *ngIf="!attendeesLoading && attendees.length > 0" class="table-wrapper">
+    <table>
+      <thead>
+      <tr>
+        <th style="width:80px;">ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Preferred type</th>
+        <th style="width:120px;">Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let a of attendees">
+        <td>{{ a.id }}</td>
+        <td>{{ a.fullName }}</td>
+        <td>{{ a.email }}</td>
+        <td>{{ a.preferredType }}</td>
+        <td>
+          <button class="danger" (click)="removeAttendee(a.id)">Remove</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

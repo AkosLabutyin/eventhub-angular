@@ -1,0 +1,41 @@
+header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #ddd;
+  background: #ffffff;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.neptun {
+  color: #666;
+  font-size: 14px;
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #1976d2;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+nav a:hover {
+  background: #f0f0f0;
+}
+
+nav a.active {
+  background: #1976d2;
+  color: white;
+}

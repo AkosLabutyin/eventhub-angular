@@ -1,0 +1,30 @@
+<div style="max-width:800px; margin:24px auto 8px; display:flex; justify-content:space-between; align-items:center;">
+  <h2 style="margin:0;">Events</h2>
+  <a class="btn" [routerLink]="['/events/new']">+ Add event</a>
+</div>
+<div class="table-wrapper" *ngIf="!loading && !error">
+
+  <table>
+    <thead>
+    <tr>
+      <th style="width:80px;">ID</th>
+      <th>Name</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let e of events">
+      <td>{{ e.id }}</td>
+      <td>
+        <a [routerLink]="['/events', e.id]">
+          {{ e.name }}
+        </a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<div *ngIf="loading">Loading events...</div>
+<div *ngIf="error" style="color:crimson;">{{ error }}</div>

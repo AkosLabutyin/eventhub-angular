@@ -1,0 +1,25 @@
+<div class="page">
+  <div class="card">
+    <h2>Add Attendee</h2>
+
+    <div *ngIf="error" style="color:crimson; margin-bottom:12px;">
+      {{ error }}
+    </div>
+
+    <label>Full name</label>
+    <input [(ngModel)]="model.fullName" name="fullName" />
+
+    <label>Email</label>
+    <input [(ngModel)]="model.email" name="email" type="email" />
+
+    <label>Preferred type</label>
+    <input [(ngModel)]="model.preferredType" name="preferredType" />
+
+    <div class="actions">
+      <button class="back" type="button" (click)="cancel()">Cancel</button>
+      <button class="primary" type="button" (click)="save()" [disabled]="saving">
+        {{ saving ? 'Saving...' : 'Save' }}
+      </button>
+    </div>
+  </div>
+</div>

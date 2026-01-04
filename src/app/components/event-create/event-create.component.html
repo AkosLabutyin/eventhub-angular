@@ -1,0 +1,30 @@
+<div class="page">
+  <div class="card">
+    <h2>Create Event</h2>
+
+    <div *ngIf="error" style="color:crimson; margin-bottom:12px;">
+      {{ error }}
+    </div>
+
+    <form (ngSubmit)="save()">
+      <label>Name</label>
+      <input [(ngModel)]="model.name" name="name" />
+
+      <label>Location</label>
+      <input [(ngModel)]="model.location" name="location" />
+
+      <label>Start time</label>
+      <input [(ngModel)]="model.startTime" name="startTime" placeholder="2026-01-04T12:00:00" />
+
+      <label>End time</label>
+      <input [(ngModel)]="model.endTime" name="endTime" placeholder="2026-01-04T14:00:00" />
+
+      <div class="actions">
+        <button type="button" class="back" (click)="cancel()">Cancel</button>
+        <button type="submit" class="primary" [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

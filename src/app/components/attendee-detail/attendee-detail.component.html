@@ -1,0 +1,42 @@
+<div class="page" *ngIf="!loading">
+  <div class="card">
+    <h2>Attendee details</h2>
+
+    <div *ngIf="error" style="color:crimson">{{ error }}</div>
+
+    <div class="actions">
+      <button class="back" (click)="goBack()">Back</button>
+
+      <button class="primary" *ngIf="!editMode" (click)="startEdit()">
+        Edit
+      </button>
+
+      <button class="primary" *ngIf="editMode" (click)="update()" [disabled]="updating">
+        {{ updating ? 'Updating...' : 'Update' }}
+      </button>
+
+      <button class="back" *ngIf="editMode" (click)="cancelEdit()">
+        Cancel
+      </button>
+    </div>
+
+    <!-- VIEW -->
+    <div *ngIf="!editMode">
+      <p><strong>Name:</strong> {{ attendee.fullName }}</p>
+      <p><strong>Email:</strong> {{ attendee.email }}</p>
+      <p><strong>Preferred type:</strong> {{ attendee.preferredType }}</p>
+    </div>
+
+    <!-- EDIT -->
+    <div *ngIf="editMode">
+      <label>Full name</label>
+      <input [(ngModel)]="editModel.fullName" />
+
+      <label>Email</label>
+      <input [(ngModel)]="editModel.email" type="email" />
+
+      <label>Preferred type</label>
+      <input [(ngModel)]="editModel.preferredType" />
+    </div>
+  </div>
+</div>

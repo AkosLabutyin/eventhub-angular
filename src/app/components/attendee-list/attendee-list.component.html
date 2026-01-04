@@ -1,0 +1,39 @@
+<div style="max-width:900px; margin:24px auto 8px; display:flex; justify-content:space-between; align-items:center;">
+  <h2 style="margin:0;">Attendees</h2>
+  <a [routerLink]="['/attendees/new']" class="primary-link">+ Add attendee</a>
+</div>
+
+<div class="table-wrapper" *ngIf="!loading && !error">
+
+  <table>
+    <thead>
+    <tr>
+      <th style="width:80px;">ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Preferred type</th>
+      <th style="width:120px;">Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let a of attendees">
+      <td>{{ a.id }}</td>
+      <td>
+        <a [routerLink]="['/attendees', a.id]">
+          {{ a.fullName }}
+        </a>
+      </td>
+      <td>{{ a.email }}</td>
+      <td>{{ a.preferredType }}</td>
+      <td>
+        <button class="danger" (click)="deleteAttendee(a.id)">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<div *ngIf="loading">Loading attendees...</div>
+<div *ngIf="error" style="color:crimson;">{{ error }}</div>
